@@ -312,6 +312,7 @@ void Method()
 
 	string_item.PrintData(); // prints "m_data = 'Hello!'"
 	int_item.PrintData(); // prints "m_data = 72"
+}
 ```
 
 # Control Structures
