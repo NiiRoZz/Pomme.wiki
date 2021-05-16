@@ -225,7 +225,7 @@ Not equal | !=
 
 Category | Operator(s)
 ------------ | -------------
-Logical | &&, ||
+Logical | &&, \|\|
 Bitwise | &, |, ~
 Shift | <<, >>
 Indexing | [, ]
