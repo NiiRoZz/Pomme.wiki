@@ -207,8 +207,10 @@ Bitwise-OR by value | \|= | Class operator\|=(Class rhs)
 Bitwise-AND by value | &= | Class operator&=(Class rhs)
 Left-shift variable by value | <<= | Class operator<<=(Class rhs)
 Right-shift variable by value | >>= | Class operator>>=(Class rhs)
-Increment variable by 1 | ++ | Class operator++()
-Decrement variable by 1 | -- | Class operator--()
+Increment variable by 1 (Prefix) | ++ | Class operator++()
+Decrement variable by 1 (Prefix) | -- | Class operator--()
+Increment variable by 1 (Postfix) | ++ | Class operator++(int ignore)
+Decrement variable by 1 (Postfix) | -- | Class operator--(int ignore)
 
 ## Relational (conditional)
 
@@ -243,10 +245,29 @@ class Test
 {
 	int m_A;
 
+	Test copy()
+	{
+		Test newTest = new Test();
+		newTest.m_A = m_A;
+
+		return newTest;
+	}
+
+	//prefix increment
 	Test operator++()
 	{
 		m_A++;
+
 		return this;
+	}
+
+	//postfix increment
+	Test operator++(int ignore)
+	{
+		Test old = copy();
+		operator++();
+
+		return old;
 	}
 
 	Test operator+(Test lhs, Test rhs)
@@ -283,9 +304,13 @@ void Method1()
 
 	Print(testa.m_A); // prints '1'
 
+	++testa; //ok
+
+	Print(testa.m_A); // prints '2'
+
 	Test testc = testa + testb;
 
-	Print(testc.m_A); // prints '2'
+	Print(testc.m_A); // prints '3'
 
 	testa--; //not ok, should be caught by the compiler (not defined in class Test)
 }
