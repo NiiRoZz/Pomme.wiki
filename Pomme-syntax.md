@@ -11,6 +11,8 @@ class TestClass
 	{
 		Print("Hello World"); // ok
 	}
+
+	native void NativeFunction(int a);
 }
 
 void HelloWorld()
