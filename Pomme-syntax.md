@@ -289,7 +289,7 @@ void Method1()
 
 	Print(testc.m_A); // prints '2'
 
-	testa--; //not ok, should be caught by the compiler as an unexpected statement
+	testa--; //not ok, should be caught by the compiler (not defined in class Test )
 }
 
 void Method2()
