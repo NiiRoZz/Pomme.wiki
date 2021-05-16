@@ -78,6 +78,96 @@ void Test()
 }
 ```
 
+
+# Control Structures
+
+Control structures work very similar to C# or C/C++ languages.
+
+## Conditional structures
+
+### If statement
+
+```
+void Method()
+{
+	int a = 4;
+	int b = 5;
+
+	if (a > 0)
+	{
+		Print("A is greater than zero!");
+	}
+	else
+	{
+		Print("A is not greater than zero!");
+	}
+
+	if (a > 0 && b > 0)
+	{
+		Print("A and B are greater than zero!");
+	}
+
+	if (a > 0 || b > 0)
+	{
+		Print("A or B are greater than zero!");
+	}
+
+	// 'else if' example
+	if (a > 10)
+	{
+		Print("a is bigger then 10");
+	}
+	else if (a > 5)
+	{
+		Print("a is bigger then 5 but smaller than 10");
+	}
+	else
+	{
+		Print("a is smaller then 5");
+	}
+}
+```
+
+## Iteration structures
+
+### For
+
+The for loop consists of three parts: declaration, condition and increment.
+
+```
+void Method()
+{
+	// this code prints
+	// "i = 0"
+	// "i = 1"
+	// "i = 2"
+	for (int i = 0; i < 3; i++)
+	{
+		Print(i);
+	}
+}
+```
+
+### While
+
+```
+void Method()
+{
+	int i = 0;
+
+	// this code prints
+	// "i = 0"
+	// "i = 1"
+	// "i = 2"
+
+	while (i < 3)
+	{
+		Print(i);
+		i++;
+	}
+}
+```
+
 ## Constants
 
 Constants are like variables but read-only. They are declared by const keyword.
@@ -312,95 +402,6 @@ void Method()
 
 	string_item.PrintData(); // prints "m_data = 'Hello!'"
 	int_item.PrintData(); // prints "m_data = 72"
-}
-```
-
-# Control Structures
-
-Control structures work very similar to C# or C/C++ languages.
-
-## Conditional structures
-
-### If statement
-
-```
-void Method()
-{
-	int a = 4;
-	int b = 5;
-
-	if (a > 0)
-	{
-		Print("A is greater than zero!");
-	}
-	else
-	{
-		Print("A is not greater than zero!");
-	}
-
-	if (a > 0 && b > 0)
-	{
-		Print("A and B are greater than zero!");
-	}
-
-	if (a > 0 || b > 0)
-	{
-		Print("A or B are greater than zero!");
-	}
-
-	// 'else if' example
-	if (a > 10)
-	{
-		Print("a is bigger then 10");
-	}
-	else if (a > 5)
-	{
-		Print("a is bigger then 5 but smaller than 10");
-	}
-	else
-	{
-		Print("a is smaller then 5");
-	}
-}
-```
-
-## Iteration structures
-
-### For
-
-The for loop consists of three parts: declaration, condition and increment.
-
-```
-void Method()
-{
-	// this code prints
-	// "i = 0"
-	// "i = 1"
-	// "i = 2"
-	for (int i = 0; i < 3; i++)
-	{
-		Print(i);
-	}
-}
-```
-
-### While
-
-```
-void Method()
-{
-	int i = 0;
-
-	// this code prints
-	// "i = 0"
-	// "i = 1"
-	// "i = 2"
-
-	while (i < 3)
-	{
-		Print(i);
-		i++;
-	}
 }
 ```
 
