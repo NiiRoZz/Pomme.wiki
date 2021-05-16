@@ -186,50 +186,51 @@ void Test()
 
 ## Arithmetic Operators
 
-Operation | Symbol
------------- | -------------
-Add | +
-Subtract | -
-Multiply | *
-Divide | /
-Modulo | %
+Operation | Symbol | Prototype
+------------ | ------------- | -------------
+Add | + | Class operator+(Class lhs, Class rhs)
+Subtract | - | Class operator-(Class lhs, Class rhs)
+Multiply | * | Class operator*(Class lhs, Class rhs)
+Divide | / | Class operator/(Class lhs, Class rhs)
+Modulo | % | Class operator%(Class lhs, Class rhs)
 
 ## Assignments
 
-Operation | Symbol
------------- | -------------
-Assign a value to variable | =
-Increment variable by value | +=
-Decrement variable by value | -=
-Multiply variable by value | *=
-Divide variable by value | /=
-Bitwise-OR by value | \|=
-Bitwise-AND by value | &=
-Left-shift variable by value | <<=
-Right-shift variable by value | >>=
-Increment variable by 1 | ++
-Decrement variable by 1 | --
+Operation | Symbol | Prototype
+------------ | ------------- | -------------
+Assign a value to variable | = | Can't be overloaded
+Increment variable by value | += | Class operator+=(Class rhs)
+Decrement variable by value | -= | Class operator-=(Class rhs)
+Multiply variable by value | *= | Class operator*=(Class rhs)
+Divide variable by value | /= | Class operator/=(Class rhs)
+Bitwise-OR by value | \|= | Class operator\|=(Class rhs)
+Bitwise-AND by value | &= | Class operator&=(Class rhs)
+Left-shift variable by value | <<= | Class operator<<=(Class rhs)
+Right-shift variable by value | >>= | Class operator>>=(Class rhs)
+Increment variable by 1 | ++ | Class operator++()
+Decrement variable by 1 | -- | Class operator--()
 
 ## Relational (conditional)
 
-Operation | Symbol
------------- | -------------
-More than value | >
-Less than value | <
-More or equal to the value | >=
-Less or equal to the value | <=
-Equal | ==
-Not equal | !=
+Operation | Symbol | Prototype
+------------ | ------------- | -------------
+More than value | > | bool operator>(Class rhs)
+Less than value | < | bool operator<(Class rhs)
+More or equal to the value | >= | bool operator>=(Class rhs)
+Less or equal to the value | <= | bool operator<=(Class rhs)
+Equal | == | bool operator==(Class rhs)
+Not equal | != | bool operator!=(Class rhs)
+Bool | - | bool operatorbool()
 
 ## Others
 
-Category | Operator(s)
------------- | -------------
-Logical | &&, \|\|
-Bitwise | &, |, ~
-Shift | <<, >>
-Indexing | [, ]
-Negation | !
+Category | Operator(s) | Prototype
+------------ | ------------- | -------------
+Logical | &&, \|\| | -
+Bitwise | &, |, ~ | -
+Shift | <<, >> | -
+Indexing | [, ] | Class operator[](Class rhs)
+Negation | ! | -
 
 ## Script Overriding
 
@@ -250,15 +251,27 @@ class Test
 		return this;
 	}
 
-	Test operator+(Test a, Test b)
+	Test operator+(Test lhs, Test rhs)
 	{
 		Test c = new Test();
-		c.m_A = a.m_A + b.m_A;
+		c.m_A = lhs.m_A + rhs.m_A;
 		return c;
+	}
+
+	Test operator+=(Test rhs)
+	{
+		m_A += rhs.m_A;
+		return this;
+	}
+
+	Test operator+=(int rhs)
+	{
+		m_A += rhs;
+		return this;
 	}
 }
 
-void Method()
+void Method1()
 {
 	Test testa = new Test();
 
@@ -277,6 +290,24 @@ void Method()
 	Print(testc.m_A); // prints '2'
 
 	testa--; //not ok, should be caught by the compiler as an unexpected statement
+}
+
+void Method2()
+{
+	Test testa = new Test();
+
+	Test testb = new Test();
+	testb.m_A = 2;
+
+	Print(testa.m_A); // prints '0'
+
+	testa += testb;
+
+	Print(testa.m_A); // prints '2'
+
+	testa += 2;
+
+	Print(testa.m_A); // prints '4'
 }
 ```
 
