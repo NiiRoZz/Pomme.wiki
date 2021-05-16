@@ -36,8 +36,6 @@
   * [Modded constants](#modded-constants)
   * [Modded private members](#modded-private-members)
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 # Syntax
 
