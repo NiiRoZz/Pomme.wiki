@@ -182,6 +182,89 @@ void Test()
 }
 ```
 
+# Operators
+
+## Arithmetic Operators
+
+Operation | Symbol
+------------ | -------------
+Add | +
+Subtract | -
+Multiply | *
+Divide | /
+Modulo | %
+
+## Assignments
+
+Operation | Symbol
+------------ | -------------
+Assign a value to variable | =
+Increment variable by value | +=
+Decrement variable by value | -=
+Multiply variable by value | *=
+Divide variable by value | /=
+Bitwise-OR by value | \|=
+Bitwise-AND by value | &=
+Left-shift variable by value | <<=
+Right-shift variable by value | >>=
+Increment variable by 1 | ++
+Decrement variable by 1 | --
+
+## Relational (conditional)
+
+Operation | Symbol
+------------ | -------------
+More than value | >
+Less than value | <
+More or equal to the value | >=
+Less or equal to the value | <=
+Equal | ==
+Not equal | !=
+
+## Others
+
+Category | Operator(s)
+------------ | -------------
+Logical | &&, ||
+Bitwise | &, |, ~
+Shift | <<, >>
+Indexing | [, ]
+Negation | !
+
+## Script Overriding
+
+### Operator overloading
+
+Customizes the Pomme operators for operands of user-defined types.
+
+Overloaded operators are functions with special function name: operator**Op**
+
+```
+class Test
+{
+	int m_A;
+
+	Test operator++()
+	{
+		m_A++;
+		return this;
+	}
+}
+
+void Method()
+{
+	Test test = new Test();
+
+	Print(test.m_A); // prints '0'
+
+	test++; //ok
+
+	Print(test.m_A); // prints '1'
+
+	test--; //not ok, should be caught by the compiler as an unexpected statement
+}
+```
+
 # Keywords
 
 ## Function/method modifiers
@@ -219,7 +302,7 @@ modded | Inheritance-like behavior for modding
 
 Keyword | Description
 ------------ | -------------
-new | Create new object instance
+new | Create a new object instance
 class | Class declaration
 extends | Class inheritance
 return | Terminates function & returns value (if specified)
@@ -479,7 +562,7 @@ Constructor and destructor are special member functions
 * Destructor is called when the object is going to be destroyed and has the same name as the class with tilde character at the beginning ( e.g. 'void ~ClassName()' )
 * Constructor can have initialization parameters, destructor cannot have any parameters
 * Both constructor and destructor do not return any value (returns void)
-* Constructor and destructor are called even when object is created or destroyed from C++
+* Constructor and destructor are called even when the object is created or destroyed from C++
 
 ```
 class MyClassA
@@ -530,7 +613,7 @@ Modded class is used to inject inherited class into class hierarchy without modi
 
 * Modded class behaves like class inherited from original class (you can use super to access original class)
 * When modded class is declared, it will be instanced instead of original class everywhere in the script
-* When several modded classes are modding the same vanilla class, the next modded class will instead inherit of the latest modded class, which enables mod compatibility
+* When several modded classes are modding the same vanilla class, the next modded class will instead inherit the latest modded class, which enables mod compatibility
 
 ```
 // original
@@ -553,7 +636,7 @@ modded class ModMe  // this class automatically inherits from original class Mod
 };
 
 // Second mod
-modded class ModMe  // this class automatically inherits from first mod's ModMe
+modded class ModMe  // this class automatically inherits from the first mod's ModMe
 {
 	override void Say()
 	{
