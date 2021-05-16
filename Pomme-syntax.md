@@ -249,19 +249,34 @@ class Test
 		m_A++;
 		return this;
 	}
+
+	Test operator+(Test a, Test b)
+	{
+		Test c = new Test();
+		c.m_A = a.m_A + b.m_A;
+		return c;
+	}
 }
 
 void Method()
 {
-	Test test = new Test();
+	Test testa = new Test();
 
-	Print(test.m_A); // prints '0'
+	Test testb = new Test();
+	testb.m_A = 1;
 
-	test++; //ok
+	Print(testa.m_A); // prints '0'
+	Print(testb.m_A); // prints '1'
 
-	Print(test.m_A); // prints '1'
+	testa++; //ok
 
-	test--; //not ok, should be caught by the compiler as an unexpected statement
+	Print(testa.m_A); // prints '1'
+
+	Test testc = testa + testb;
+
+	Print(testc.m_A); // prints '2'
+
+	testa--; //not ok, should be caught by the compiler as an unexpected statement
 }
 ```
 
