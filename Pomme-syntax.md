@@ -227,7 +227,7 @@ Bool | - | bool operatorbool()
 Category | Operator(s) | Prototype
 ------------ | ------------- | -------------
 Logical | &&, \|\| | -
-Bitwise | &, |, ~ | -
+Bitwise | &, \|, ~ | -
 Shift | <<, >> | -
 Indexing | [, ] | Class operator[](Class rhs)
 Negation | ! | -
