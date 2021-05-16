@@ -236,7 +236,7 @@ Negation | ! | -
 
 Customizes the Pomme operators for operands of user-defined types.
 
-Overloaded operators are functions with special function name: operator**Op**
+Overloaded operators are functions with special function name (defined in "Prototype" column in the above tables)
 
 ```
 class Test
