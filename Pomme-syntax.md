@@ -232,9 +232,7 @@ Shift | <<, >> | -
 Indexing | [, ] | Class operator[](Class rhs)
 Negation | ! | -
 
-## Script Overriding
-
-### Operator overloading
+## Operator overloading
 
 Customizes the Pomme operators for operands of user-defined types.
 
