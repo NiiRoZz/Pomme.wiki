@@ -428,7 +428,7 @@ Type name | Range | Default Value
 ------------ | ------------- | -------------
 int64_t | from -9'223'372'036'854'775'808 to + 9'223'372'036'854'775'807 | 0
 int8_t | from –128 to 127 | 0
-float | rom ±1.401298E−45 to ±3.402823E+38 | 0.0
+float | from ±1.401298E−45 to ±3.402823E+38 | 0.0
 bool | true or false | false
 string | - | ""
 Class | - | null
