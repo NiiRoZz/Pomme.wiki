@@ -531,7 +531,7 @@ modded enum MyEnumBase
 	Pam,		// has value 9
 };
 
-enum MyEnum: MyEnumBase
+enum MyEnum extends MyEnumBase
 {
 	Blue,			// has value 10
 	Yellow,			// has value 11
