@@ -427,7 +427,9 @@ super | Refers to the base class for the requested variable/function
 Type name | Range | Default Value
 ------------ | ------------- | -------------
 int64_t | from -9'223'372'036'854'775'808 to + 9'223'372'036'854'775'807 | 0
+uint64_t | from 0 to + 18'446'744'073'709'551'615 | 0
 int8_t | from –128 to 127 | 0
+uint8_t | from 0 to 255 | 0
 float | from ±1.401298E−45 to ±3.402823E+38 | 0.0
 bool | true or false | false
 string | - | ""
